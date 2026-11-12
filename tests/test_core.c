@@ -1,0 +1,5 @@
+#include "tsne.h"
+#include <math.h>
+#include <stdio.h>
+static int eq(double a,double b){return fabs(a-b)<=1e-12*fmax(1.0,fmax(fabs(a),fabs(b)));}
+int main(void){parallel_set_threads(4);int64_t cp[5]={0,3,6,9,12},row[12]={1,2,3,0,2,3,0,1,3,0,1,2};double val[12]={4,2,1,4,3,1,2,3,5,1,1,5};graph_t W={4,12,cp,row,val,0};double y[8]={0,0,1,.1,.2,1.1,1.2,1};state_t S={4,y,2,.5};double beta[4],P[12],A[8],BH[8],EX[8],G[8],zb,ze,mean;size_t maxv;if(compute_probabilities(&W,2,beta,P))return 1;double ps=0;for(int i=0;i<4;i++)for(int64_t k=cp[i];k<cp[i+1];k++){int j=row[k];int64_t r=cp[j];while(row[r]!=i)r++;if(!eq(P[k],P[r]))return 2;ps+=P[k];}if(!eq(ps,1))return 3;compute_attraction(&W,&S,P,A);quadtree_t T={0};if(quadtree_build(&S,1,&T))return 4;quadtree_compute_centers(&S,&T);if(compute_barnes_hut(&S,&T,0,BH,&zb,&mean,&maxv))return 5;if(compute_exact_repulsion(&S,EX,&ze))return 6;if(!eq(zb,ze))return 7;for(int i=0;i<8;i++)if(!eq(BH[i],EX[i]))return 8;assemble_gradient(4,A,BH,G);for(int i=0;i<8;i++)if(!isfinite(G[i]))return 9;printf("PASS %s: P sums to 1; P symmetric; theta=0 Barnes-Hut equals exact.\n",parallel_backend_name());quadtree_free(&T);return 0;}
