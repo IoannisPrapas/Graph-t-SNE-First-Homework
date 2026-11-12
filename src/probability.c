@@ -67,7 +67,7 @@ static void compute_one_row(size_t index, void *opaque) {
     for (int iter = 0; iter < 100; ++iter) {
         double mid = 0.5 * (low + high);
         double h_mid = row_entropy(W, begin, end, maxw, mid, NULL);
-        if (fabs(h_mid - target) < 1.0e-8) {
+        if (fabs(h_mid - target) < 1.0e-5) {
             low = high = mid;
             break;
         }
