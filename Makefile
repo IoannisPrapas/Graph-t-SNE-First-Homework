@@ -24,19 +24,23 @@ build/tsne-openmp: $(SRC) include/tsne.h starter/data.h | build
 	$(CC) $(COMMON) -DBACKEND_OPENMP -fopenmp $(SRC) -o $@ $(MATIO_LIBS) -lm
 build/tsne-opencilk: $(SRC) include/tsne.h starter/data.h | build
 	$(CILKCC) $(COMMON) -DBACKEND_OPENCILK -fopencilk $(SRC) -o $@ $(MATIO_LIBS) -lm
-test: test-seq test-pthreads test-openmp
-.PHONY: test-seq test-pthreads test-openmp
+test: test-seq test-pthreads test-openmp test-opencilk
+.PHONY: test-seq test-pthreads test-openmp test-opencilk
 test-seq: build/test-seq
 	./build/test-seq
 test-pthreads: build/test-pthreads
 	./build/test-pthreads
 test-openmp: build/test-openmp
 	./build/test-openmp
+test-opencilk: build/test-opencilk
+	./build/test-opencilk
 build/test-seq: $(TEST_SRC) include/tsne.h starter/data.h | build
 	$(CC) $(COMMON) -DBACKEND_SEQ $(TEST_SRC) -o $@ -lm
 build/test-pthreads: $(TEST_SRC) include/tsne.h starter/data.h | build
 	$(CC) $(COMMON) -DBACKEND_PTHREADS $(TEST_SRC) -pthread -o $@ -lm
 build/test-openmp: $(TEST_SRC) include/tsne.h starter/data.h | build
 	$(CC) $(COMMON) -DBACKEND_OPENMP -fopenmp $(TEST_SRC) -o $@ -lm
+build/test-opencilk: $(TEST_SRC) include/tsne.h starter/data.h | build
+	$(CILKCC) $(COMMON) -DBACKEND_OPENCILK -fopencilk $(TEST_SRC) -o $@ -lm
 clean:
 	rm -rf build results/*.csv
