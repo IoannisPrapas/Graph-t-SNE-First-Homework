@@ -1,5 +1,5 @@
 CC ?= gcc
-CILKCC ?= /opt/opencilk-3.0.0/bin/clang
+CILKCC ?= /opt/opencilk/bin/clang
 CSTD := -std=gnu11
 WARN := -Wall -Wextra -Wpedantic
 OPT ?= -O3
