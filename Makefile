@@ -6,14 +6,19 @@ OPT ?= -O3
 INCLUDES := -Iinclude -Istarter $(shell pkg-config --cflags matio 2>/dev/null)
 MATIO_LIBS := $(shell pkg-config --libs matio 2>/dev/null || echo -lmatio)
 SRC := src/main.c src/parallel.c src/probability.c src/attraction.c src/quadtree.c src/repulsion.c src/gradient.c starter/data.c
+BENCH_SRC := src/repulsion_bench.c src/parallel.c src/quadtree.c src/repulsion.c starter/data.c
 TEST_SRC := tests/test_core.c src/parallel.c src/probability.c src/attraction.c src/quadtree.c src/repulsion.c src/gradient.c
 COMMON := $(CSTD) $(WARN) $(OPT) $(INCLUDES)
-.PHONY: all seq pthreads openmp opencilk test clean
+.PHONY: all seq pthreads openmp opencilk test repulsion-bench-seq repulsion-bench-pthreads repulsion-bench-openmp repulsion-bench-opencilk clean
 all: seq pthreads openmp opencilk
 seq: build/tsne-seq
 pthreads: build/tsne-pthreads
 openmp: build/tsne-openmp
 opencilk: build/tsne-opencilk
+repulsion-bench-seq: build/repulsion-bench-seq
+repulsion-bench-pthreads: build/repulsion-bench-pthreads
+repulsion-bench-openmp: build/repulsion-bench-openmp
+repulsion-bench-opencilk: build/repulsion-bench-opencilk
 build:
 	mkdir -p build
 build/tsne-seq: $(SRC) include/tsne.h starter/data.h | build
@@ -42,5 +47,13 @@ build/test-openmp: $(TEST_SRC) include/tsne.h starter/data.h | build
 	$(CC) $(COMMON) -DBACKEND_OPENMP -fopenmp $(TEST_SRC) -o $@ -lm
 build/test-opencilk: $(TEST_SRC) include/tsne.h starter/data.h | build
 	$(CILKCC) $(COMMON) -DBACKEND_OPENCILK -fopencilk $(TEST_SRC) -o $@ -lm
+build/repulsion-bench-seq: $(BENCH_SRC) include/tsne.h starter/data.h | build
+	$(CC) $(COMMON) -DBACKEND_SEQ $(BENCH_SRC) -o $@ $(MATIO_LIBS) -lm
+build/repulsion-bench-pthreads: $(BENCH_SRC) include/tsne.h starter/data.h | build
+	$(CC) $(COMMON) -DBACKEND_PTHREADS $(BENCH_SRC) -pthread -o $@ $(MATIO_LIBS) -lm
+build/repulsion-bench-openmp: $(BENCH_SRC) include/tsne.h starter/data.h | build
+	$(CC) $(COMMON) -DBACKEND_OPENMP -fopenmp $(BENCH_SRC) -o $@ $(MATIO_LIBS) -lm
+build/repulsion-bench-opencilk: $(BENCH_SRC) include/tsne.h starter/data.h | build
+	$(CILKCC) $(COMMON) -DBACKEND_OPENCILK -fopencilk $(BENCH_SRC) -o $@ $(MATIO_LIBS) -lm
 clean:
 	rm -rf build results/*.csv
