@@ -1,0 +1,15 @@
+Sequential exact: repetition=1
+graph=k49_norm_10NN backend=sequential mode=exact threads=1 n=38547 nnz=618158 theta=0.5
+errors: beta_max_abs=1.220703e-04 beta_rel=4.526525e-06 Fattr_rel=1.243909e-05 Frep_rel=1.176504e-04 Z_rel=8.680641e-05
+seconds: read=0.050595 P=0.178685 attraction=0.001222 tree=0.000000 centers=0.000000 walk=0.000000 exact=1.649532 gradient=0.000251
+saved results/k49_norm_10NN-sequential-exact.csv and results/timings.csv
+Sequential exact: repetition=2
+graph=k49_norm_10NN backend=sequential mode=exact threads=1 n=38547 nnz=618158 theta=0.5
+errors: beta_max_abs=1.220703e-04 beta_rel=4.526525e-06 Fattr_rel=1.243909e-05 Frep_rel=1.176504e-04 Z_rel=8.680641e-05
+seconds: read=0.044946 P=0.176918 attraction=0.001024 tree=0.000000 centers=0.000000 walk=0.000000 exact=1.651495 gradient=0.000198
+saved results/k49_norm_10NN-sequential-exact.csv and results/timings.csv
+Sequential exact: repetition=3
+graph=k49_norm_10NN backend=sequential mode=exact threads=1 n=38547 nnz=618158 theta=0.5
+errors: beta_max_abs=1.220703e-04 beta_rel=4.526525e-06 Fattr_rel=1.243909e-05 Frep_rel=1.176504e-04 Z_rel=8.680641e-05
+seconds: read=0.046414 P=0.177259 attraction=0.001066 tree=0.000000 centers=0.000000 walk=0.000000 exact=1.590843 gradient=0.000182
+saved results/k49_norm_10NN-sequential-exact.csv and results/timings.csv

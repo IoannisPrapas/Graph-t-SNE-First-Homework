@@ -1,0 +1,8 @@
+Predictions created before coPapersDBLP benchmarking.
+Probability work factor: 26.245988
+Attraction NNZ factor: 16.466346
+Other phase node-count factor: 1.614051
+Baseline: com-Amazon phase medians, milliseconds.
+Walk assumes similar mean Barnes-Hut visits per point.
+Predicted quadtree depth: 8.
+File reading is excluded.
