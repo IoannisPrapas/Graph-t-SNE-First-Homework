@@ -84,7 +84,7 @@ def fmt(value: Any) -> Any:
 def load_timings() -> list[dict[str, Any]]:
     raw = read_csv(TIMINGS_FILE)
     required = {
-        "graph", "backend", "mode", "threads", "n", "nnz", "read_s",
+        "graph", "backend", "mode", "threads", "n", "nnz", "theta", "read_s",
         *PHASES,
     }
     missing = required.difference(raw[0].keys())
@@ -101,6 +101,7 @@ def load_timings() -> list[dict[str, Any]]:
                 "threads": int(item["threads"]),
                 "n": int(item["n"]),
                 "nnz": int(item["nnz"]),
+                "theta": float(item["theta"]),
                 "read_s": float(item["read_s"]),
             }
             for phase in PHASES:
@@ -116,6 +117,11 @@ def load_timings() -> list[dict[str, Any]]:
 def summarise_runs(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
     buckets: dict[tuple[str, str, str, int], list[dict[str, Any]]] = defaultdict(list)
     for row in rows:
+        # Keep the assignment's measured Barnes-Hut setting. A theta=0
+        # run is a correctness check against exact summation, not a timing
+        # sample for the theta=0.5 performance baseline.
+        if not math.isclose(row["theta"], 0.5, rel_tol=0.0, abs_tol=1.0e-12):
+            continue
         key = (row["graph"], row["backend"], row["mode"], row["threads"])
         buckets[key].append(row)
 
@@ -191,6 +197,8 @@ def make_k49_exact_vs_bh(
     counts: dict[tuple[str, int, str], int] = defaultdict(int)
     for row in rows:
         if row["graph"] != "k49_norm_10NN":
+            continue
+        if not math.isclose(row["theta"], 0.5, rel_tol=0.0, abs_tol=1.0e-12):
             continue
         key = (row["backend"], row["threads"], row["mode"])
         if row["mode"] == "exact":
@@ -576,7 +584,16 @@ def main() -> int:
     if not args.no_plots:
         create_plots(summaries, exact_bh, prediction, crossover)
 
-    print(f"Read {len(rows)} timing runs and produced {len(summaries)} configuration summaries.")
+    measured_rows = sum(
+        1 for row in rows
+        if math.isclose(row["theta"], 0.5, rel_tol=0.0, abs_tol=1.0e-12)
+    )
+    excluded_rows = len(rows) - measured_rows
+    print(
+        f"Read {len(rows)} timing rows; used {measured_rows} theta=0.5 "
+        f"measurements and excluded {excluded_rows} other-parameter row(s); "
+        f"produced {len(summaries)} configuration summaries."
+    )
     print(f"CSV summaries: {OUT_DIR}")
     if not args.no_plots:
         print(f"Figures: {FIGURE_DIR}")
