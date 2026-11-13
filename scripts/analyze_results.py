@@ -275,10 +275,83 @@ def make_prediction_comparison(
     )
 
 
+
+def load_crossover() -> list[dict[str, Any]]:
+    """Combine coarse and fine raw repulsion-crossover measurements if present."""
+    paths = [
+        ROOT / "results" / "repulsion_crossover.csv",
+        ROOT / "results" / "repulsion_crossover_fine.csv",
+    ]
+    raw_rows: list[dict[str, Any]] = []
+    required = {
+        "graph", "backend", "threads", "rep", "n", "theta",
+        "leaf_size", "bh_total_s", "exact_s",
+    }
+    for path in paths:
+        if not path.is_file():
+            continue
+        for line_no, item in enumerate(read_csv(path), start=2):
+            missing = required.difference(item.keys())
+            if missing:
+                raise ValueError(
+                    f"{path.name} is missing columns: {sorted(missing)}"
+                )
+            try:
+                raw_rows.append({
+                    "graph": item["graph"],
+                    "backend": item["backend"],
+                    "threads": int(item["threads"]),
+                    "rep": int(item["rep"]),
+                    "n": int(item["n"]),
+                    "theta": float(item["theta"]),
+                    "leaf_size": int(item["leaf_size"]),
+                    "bh_total_s": float(item["bh_total_s"]),
+                    "exact_s": float(item["exact_s"]),
+                })
+            except (TypeError, ValueError) as exc:
+                raise ValueError(
+                    f"Invalid crossover value in {path.name}, line {line_no}: {exc}"
+                ) from exc
+
+    buckets: dict[tuple[str, str, int, int, float, int], list[dict[str, Any]]] = defaultdict(list)
+    for row in raw_rows:
+        key = (
+            row["graph"], row["backend"], row["threads"], row["n"],
+            row["theta"], row["leaf_size"],
+        )
+        buckets[key].append(row)
+
+    output: list[dict[str, Any]] = []
+    for (graph, backend, threads, n, theta, leaf_size), group in buckets.items():
+        exact_s = median([r["exact_s"] for r in group])
+        bh_s = median([r["bh_total_s"] for r in group])
+        output.append({
+            "graph": graph,
+            "backend": backend,
+            "threads": threads,
+            "n": n,
+            "theta": theta,
+            "leaf_size": leaf_size,
+            "n_runs": len(group),
+            "exact_median_s": exact_s,
+            "bh_total_median_s": bh_s,
+            "exact_over_bh_speedup": exact_s / bh_s if bh_s > 0 else math.nan,
+            "faster_method": "exact" if exact_s < bh_s else "barnes-hut",
+        })
+    return sorted(
+        output,
+        key=lambda r: (
+            r["graph"], r["backend"], r["threads"], r["n"],
+            r["theta"], r["leaf_size"],
+        ),
+    )
+
+
 def create_plots(
     summaries: list[dict[str, Any]],
     exact_bh: list[dict[str, Any]],
     prediction: list[dict[str, Any]],
+    crossover: list[dict[str, Any]],
 ) -> None:
     try:
         import matplotlib.pyplot as plt
@@ -421,6 +494,39 @@ def create_plots(
     fig.savefig(FIGURE_DIR / "copapers_prediction_vs_actual.png", dpi=180)
     plt.close(fig)
 
+    # Direct-sum vs Barnes–Hut crossover on sampled k49 initial coordinates.
+    crossover_seq = sorted(
+        [
+            r for r in crossover
+            if r["backend"] == "sequential" and r["threads"] == 1
+            and r["graph"] == "k49_norm_10NN"
+        ],
+        key=lambda r: r["n"],
+    )
+    if crossover_seq:
+        fig, ax = plt.subplots(figsize=(7.6, 4.8))
+        nodes = [r["n"] for r in crossover_seq]
+        ax.plot(
+            nodes, [r["exact_median_s"] * 1000.0 for r in crossover_seq],
+            marker="o", linewidth=1.8, label="Exact direct sum",
+        )
+        ax.plot(
+            nodes, [r["bh_total_median_s"] * 1000.0 for r in crossover_seq],
+            marker="s", linewidth=1.8, label="Barnes–Hut (tree + centers + walk)",
+        )
+        ax.set_title("k49: direct vs Barnes–Hut repulsion crossover")
+        ax.set_xlabel("Sampled points (n)")
+        ax.set_ylabel("Median repulsion time (ms)")
+        ax.set_xscale("log", base=2)
+        ax.set_yscale("log")
+        ax.grid(True, alpha=0.25, which="both")
+        ax.legend(fontsize=8)
+        fig.tight_layout()
+        fig.savefig(FIGURE_DIR / "repulsion_crossover.png", dpi=180)
+        plt.close(fig)
+
+
+
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
@@ -435,6 +541,7 @@ def main() -> int:
     speedups = make_speedups(summaries)
     exact_bh = make_k49_exact_vs_bh(rows)
     prediction = make_prediction_comparison(summaries)
+    crossover = load_crossover()
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     summary_fields = [
@@ -460,9 +567,15 @@ def main() -> int:
         OUT_DIR / "coPapersDBLP_prediction_comparison.csv",
         prediction, prediction_fields,
     )
+    if crossover:
+        crossover_fields = list(crossover[0].keys())
+        write_csv(
+            OUT_DIR / "repulsion_crossover_summary.csv",
+            crossover, crossover_fields,
+        )
 
     if not args.no_plots:
-        create_plots(summaries, exact_bh, prediction)
+        create_plots(summaries, exact_bh, prediction, crossover)
 
     print(f"Read {len(rows)} timing runs and produced {len(summaries)} configuration summaries.")
     print(f"CSV summaries: {OUT_DIR}")
