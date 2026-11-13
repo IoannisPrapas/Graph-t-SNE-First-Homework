@@ -183,42 +183,46 @@ def make_speedups(summaries: list[dict[str, Any]]) -> list[dict[str, Any]]:
 
 
 def make_k49_exact_vs_bh(
-    summaries: list[dict[str, Any]],
+    rows: list[dict[str, Any]],
 ) -> list[dict[str, Any]]:
-    lookup = {
-        (r["graph"], r["backend"], r["mode"], r["threads"]): r
-        for r in summaries
-    }
-    output: list[dict[str, Any]] = []
-    graph = "k49_norm_10NN"
-    configs = sorted({
-        (r["backend"], r["threads"])
-        for r in summaries
-        if r["graph"] == graph and r["mode"] == "exact"
-    })
-    for backend, threads in configs:
-        exact = lookup.get((graph, backend, "exact", threads))
-        bh = lookup.get((graph, backend, "bh", threads))
-        if exact is None or bh is None:
+    # Compare medians of per-run repulsion totals, rather than adding
+    # medians of tree build, center calculation, and tree walk separately.
+    buckets: dict[tuple[str, int, str], list[float]] = defaultdict(list)
+    counts: dict[tuple[str, int, str], int] = defaultdict(int)
+    for row in rows:
+        if row["graph"] != "k49_norm_10NN":
             continue
-        exact_s = exact["exact_median_s"]
-        bh_s = (
-            bh["tree_median_s"]
-            + bh["centers_median_s"]
-            + bh["walk_median_s"]
-        )
+        key = (row["backend"], row["threads"], row["mode"])
+        if row["mode"] == "exact":
+            buckets[key].append(row["exact_s"])
+        elif row["mode"] == "bh":
+            buckets[key].append(
+                row["tree_s"] + row["centers_s"] + row["walk_s"]
+            )
+        counts[key] += 1
+
+    output: list[dict[str, Any]] = []
+    configs = sorted(
+        {(backend, threads) for backend, threads, mode in buckets if mode == "exact"}
+    )
+    for backend, threads in configs:
+        exact_key = (backend, threads, "exact")
+        bh_key = (backend, threads, "bh")
+        if exact_key not in buckets or bh_key not in buckets:
+            continue
+        exact_s = median(buckets[exact_key])
+        bh_s = median(buckets[bh_key])
         output.append({
-            "graph": graph,
+            "graph": "k49_norm_10NN",
             "backend": backend,
             "threads": threads,
-            "exact_runs": exact["n_runs"],
-            "bh_runs": bh["n_runs"],
+            "exact_runs": counts[exact_key],
+            "bh_runs": counts[bh_key],
             "exact_repulsion_median_s": exact_s,
             "bh_tree_centers_walk_median_s": bh_s,
             "exact_over_bh_speedup": exact_s / bh_s if bh_s > 0 else math.nan,
         })
     return output
-
 
 def make_prediction_comparison(
     summaries: list[dict[str, Any]],
@@ -429,7 +433,7 @@ def main() -> int:
     rows = load_timings()
     summaries = summarise_runs(rows)
     speedups = make_speedups(summaries)
-    exact_bh = make_k49_exact_vs_bh(summaries)
+    exact_bh = make_k49_exact_vs_bh(rows)
     prediction = make_prediction_comparison(summaries)
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
