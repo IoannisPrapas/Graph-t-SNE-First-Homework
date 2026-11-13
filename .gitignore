@@ -9,3 +9,6 @@ starter/readdata
 
 # Local VS Code configuration
 .vscode/
+
+# Local Python analysis environment
+.venv/
