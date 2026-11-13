@@ -24,6 +24,40 @@ Per-node beta, attractive force, repulsive force and gradient are written to
 `results/<graph>-<backend>-<mode>.csv`; `results/timings.csv` stores phase timings.
 
 ## Validation status
-This is development code, not yet verified against the assignment's MAT reference
-arrays on the target WSL machine. Run the tests and then validate each graph before
-using any result in the report. Never report invented timing or accuracy values.
+
+Core tests have passed for all four backends (make test):
+- probability entries sum to 1 and are symmetric on the test graph;
+- at theta=0, Barnes-Hut repulsion matches direct summation.
+
+The executable also compares each run against the supplied *-ref.mat arrays.
+The checked-in benchmark logs record the following Barnes-Hut errors at
+theta=0.5 (relative force errors use the maximum absolute reference value):
+
+| Graph | max absolute beta error | relative attraction error | relative repulsion error | relative Z error |
+|---|---:|---:|---:|---:|
+| k49_norm_10NN | 1.220703e-4 | 1.243909e-5 | 7.360477e-3 | 5.126394e-3 |
+| com-Amazon | 0 | 1.720405e-15 | 8.126326e-3 | 4.830266e-3 |
+| coPapersDBLP | 0 | 2.428634e-15 | 5.872217e-3 | 3.616832e-3 |
+
+The repulsion and normalization errors are below the assignment's approximate
+1e-2 expectation. The k49 beta error is close to the expected 1e-4 scale and
+reflects the specified per-row entropy tolerance. The logs show the same
+reference errors for each backend because the computed arrays agree to
+floating-point roundoff across the parallel implementations.
+
+## Benchmark analysis
+
+Run .venv/bin/python scripts/analyze_results.py after installing
+requirements-analysis.txt. The script reads results/timings.csv,
+the prediction CSV, and all results/repulsion_crossover*.csv inputs. It
+writes reproducible CSV summaries and figures under results/analysis/.
+Performance summaries retain only theta=0.5; the theta=0 run is a
+correctness check and is excluded from timing comparisons.
+
+The crossover experiment samples deterministic subsets of the supplied k49
+Y0 coordinates. It measures the repulsion kernels including Barnes-Hut
+tree construction and center calculation, with theta=0.5 and leaf size 8.
+The observed break-even is around 384 points: exact summation is clearly faster
+at 320, the methods are effectively tied at 384, and Barnes-Hut is modestly
+faster at 448 and above. This is an empirical result for this machine,
+implementation, coordinate sample, and configuration, not a universal cutoff.
