@@ -278,10 +278,9 @@ def make_prediction_comparison(
 
 def load_crossover() -> list[dict[str, Any]]:
     """Combine coarse and fine raw repulsion-crossover measurements if present."""
-    paths = [
-        ROOT / "results" / "repulsion_crossover.csv",
-        ROOT / "results" / "repulsion_crossover_fine.csv",
-    ]
+    # Include every raw crossover experiment file. The summary CSV is written
+    # under results/analysis/, so it is not included by this top-level glob.
+    paths = sorted((ROOT / "results").glob("repulsion_crossover*.csv"))
     raw_rows: list[dict[str, Any]] = []
     required = {
         "graph", "backend", "threads", "rep", "n", "theta",
