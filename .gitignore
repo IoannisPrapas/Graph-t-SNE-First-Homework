@@ -12,3 +12,6 @@ starter/readdata
 
 # Local Python analysis environment
 .venv/
+
+# Ignore Windows download metadata
+*:Zone.Identifier

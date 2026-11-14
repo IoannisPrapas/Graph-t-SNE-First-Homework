@@ -1,25 +1,26 @@
-# Final deliverables
+# Graph t-SNE Homework 1 — Final deliverables
 
-The final presentation package is organized under `deliverables/`:
+This directory contains the submission-ready report and presentation exports.
 
-- `README.md` — package notes and validation status.
+## Files
+- `Graph_tSNE_Homework1_Report.pdf` — four-page A4 experimental report.
+- `Graph_tSNE_Homework1_Presentation.pptx` — five-slide presentation for a four-minute talk.
 - `Presentation_4min_Speaker_Notes.txt` — timed speaking outline.
-- `assets/` — charts used in the report and slide deck when copied from the export package.
+- `assets/parallel_speedup.png` — corrected 8-thread OpenCilk speedup chart embedded in the report and deck.
+- `assets/repulsion_crossover.png` and `assets/leaf_phase_breakdown.png` — supporting figures.
 
-The final PDF report and PowerPoint deck are provided as downloadable files in the accompanying ChatGPT response. Save both files into this directory before treating the repository as containing the complete binary submission package:
+## Reproducibility and caveats
+The report values were cross-checked against `results/timings.csv`, `results/analysis/speedups.csv`, the reference-validation logs, the pooled crossover summary, and `results/leaf_size_sweep.csv` on branch `implementation/sequential-core`.
 
-- `Graph_tSNE_Homework1_Report.pdf`
-- `Graph_tSNE_Homework1_Presentation.pptx`
+The k49 8-thread OpenCilk speedup is **5.14×** (not 5.22×); com-Amazon is 6.30× and coPapersDBLP is 5.40×. The report and presentation use these corrected values.
 
-The report and deck use the committed analysis summaries, benchmark logs, crossover measurements and leaf-size sweep. The pre-run coPapersDBLP predictions are preserved as recorded before the benchmark and their errors are discussed explicitly.
+The pre-run coPapersDBLP predictions are compared with measurements: actual totals were 27.8–57.4% below predicted totals when the difference is normalized by the prediction. The report also describes the theta-filtering analysis bug and its correction.
 
-## Reproduce the analysis
+The reference comparison reports the small k49 beta maximum absolute error (1.220703e−4) transparently. Hardware specifications were not asserted because processor, memory, compiler version and build flags were not verified in the repository materials inspected.
 
-From the repository root:
+Recreate analysis tables and plots from the repository root with:
 
 ```bash
 python3 -m pip install -r requirements-analysis.txt
 python3 scripts/analyze_results.py
 ```
-
-This regenerates the analysis CSV summaries and plots under `results/analysis/`. The PDF and PowerPoint exports were rendered and visually checked: the report is four A4 pages, and the five-slide deck passes the slide overflow check.
