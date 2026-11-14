@@ -61,3 +61,27 @@ The observed break-even is around 384 points: exact summation is clearly faster
 at 320, the methods are effectively tied at 384, and Barnes-Hut is modestly
 faster at 448 and above. This is an empirical result for this machine,
 implementation, coordinate sample, and configuration, not a universal cutoff.
+
+## Leaf-size selection
+
+A sequential sweep on the full k49 embedding compared target leaf occupancies
+4, 8, 16, 32 and 64 (three runs per setting, theta=0.5). The median total
+Barnes-Hut times were 120.273, 108.467, 109.186, 147.240 and 150.034 ms,
+respectively. Target 8 was fastest; 16 was effectively tied (+0.7%).
+Targets 32 and 64 increased walk cost despite slightly reducing tree-build
+cost. Raw measurements are in results/leaf_size_sweep.csv.
+
+## Final submission files
+
+The four-page report, five-slide deck and timed speaking notes are generated
+from the committed CSV summaries and logs:
+
+```bash
+python3 -m pip install -r requirements-deliverables.txt
+python3 scripts/analyze_results.py
+python3 scripts/generate_deliverables.py
+```
+
+Outputs are written under `deliverables/`. See `deliverables/README.md`.
+The generator preserves the original pre-run coPapersDBLP estimates and reports
+their deviation from measurements rather than tuning them after the fact.
