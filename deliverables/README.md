@@ -1,23 +1,25 @@
 # Final deliverables
 
-The submission files are available in the `deliverables/` directory:
+The final presentation package is organized under `deliverables/`:
 
-- `Graph_tSNE_Homework1_Report.pdf` — four-page A4 report.
-- `Graph_tSNE_Homework1_Presentation.pptx` — five-slide presentation.
-- `Presentation_4min_Speaker_Notes.txt` — timed speaking notes.
-- `assets/` — charts used in the report and slide deck.
+- `README.md` — package notes and validation status.
+- `Presentation_4min_Speaker_Notes.txt` — timed speaking outline.
+- `assets/` — charts used in the report and slide deck when copied from the export package.
 
-The files are based on the committed analysis summaries, benchmark logs, crossover measurements and leaf-size sweep. The pre-run coPapersDBLP predictions are preserved as recorded before the benchmark and their errors are discussed in the report.
+The final PDF report and PowerPoint deck are provided as downloadable files in the accompanying ChatGPT response. Save both files into this directory before treating the repository as containing the complete binary submission package:
 
-## Reproducibility
+- `Graph_tSNE_Homework1_Report.pdf`
+- `Graph_tSNE_Homework1_Presentation.pptx`
 
-From the repository root, regenerate the analysis tables and plots with:
+The report and deck use the committed analysis summaries, benchmark logs, crossover measurements and leaf-size sweep. The pre-run coPapersDBLP predictions are preserved as recorded before the benchmark and their errors are discussed explicitly.
+
+## Reproduce the analysis
+
+From the repository root:
 
 ```bash
 python3 -m pip install -r requirements-analysis.txt
 python3 scripts/analyze_results.py
 ```
 
-The final report and presentation were rendered and visually checked. The report is four A4 pages; the presentation contains five slides and passes the slide overflow check.
-
-The document generation source used for this final export is retained with the deliverable build package. When copying a newer export into the repository, replace the three files above and the `assets/` directory together so the PDF, slide deck and figures remain in sync.
+This regenerates the analysis CSV summaries and plots under `results/analysis/`. The PDF and PowerPoint exports were rendered and visually checked: the report is four A4 pages, and the five-slide deck passes the slide overflow check.
