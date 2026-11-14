@@ -73,15 +73,13 @@ cost. Raw measurements are in results/leaf_size_sweep.csv.
 
 ## Final submission files
 
-The four-page report, five-slide deck and timed speaking notes are generated
-from the committed CSV summaries and logs:
+The final report and five-slide presentation are provided as downloadable exports
+in the accompanying ChatGPT response. Save the PDF and PPTX into
+`deliverables/` in the local checkout before considering the repository to
+contain the complete binary submission package. The timed speaker notes and
+package README are committed in that directory.
 
-```bash
-python3 -m pip install -r requirements-deliverables.txt
-python3 scripts/analyze_results.py
-python3 scripts/generate_deliverables.py
-```
-
-Outputs are written under `deliverables/`. See `deliverables/README.md`.
-The generator preserves the original pre-run coPapersDBLP estimates and reports
-their deviation from measurements rather than tuning them after the fact.
+The report and presentation use the committed analysis summaries, benchmark
+logs, crossover measurements and leaf-size sweep. The original pre-run
+coPapersDBLP estimates are retained and their deviations from measurement are
+discussed explicitly. See `deliverables/README.md` for the handoff notes.
