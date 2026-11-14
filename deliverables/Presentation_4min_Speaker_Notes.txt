@@ -1,0 +1,20 @@
+GRAPH-t-SNE HOMEWORK 1 — FOUR-MINUTE SPEAKER NOTES
+Target length: about 3:40–3:55 at a clear speaking pace.
+
+SLIDE 1 | 0:00–0:35 — THE TASK
+This project computes one t-SNE gradient evaluation at the supplied embedding Y-zero. The attractive force uses only sparse graph edges. The repulsive force is dense because every point interacts with every other point. I implemented a sequential baseline and three parallel versions, then measured them on the three supplied graphs, up to about 540 thousand nodes.
+
+SLIDE 2 | 0:35–1:25 — HOW IT WORKS
+The probability stage finds a local beta for each non-uniform weighted row by entropy bisection, then symmetrizes the sparse probabilities. Attraction streams the CSC adjacency. For repulsion, I build a fixed-depth square quadtree: points get Morton keys, atomic counters form leaf ranges, and centers of mass are reduced bottom-up. Each point then walks the tree with the cell-diagonal test at theta 0.5. Pthreads and OpenMP use static work assignment; OpenCilk uses cilk-for and work stealing. Target leaf occupancy eight was fastest in the measured sweep, though sixteen was almost tied.
+
+SLIDE 3 | 1:25–2:05 — TRUST THE NUMBERS
+All four core tests passed: probabilities sum to one, are symmetric, and Barnes-Hut at theta zero matches direct repulsion on the test graph. Full production runs were also compared with the supplied reference arrays. Repulsion and normalization errors are below one percent on all three graphs. I report one nuance: the k49 maximum absolute beta error is 1.22 times 10 to the minus four, slightly above the approximate 10 to the minus four guide.
+
+SLIDE 4 | 2:05–2:55 — PERFORMANCE
+At eight workers, OpenCilk gives the lowest compute time on all three graphs: 5.14 times speedup on k49, 6.30 on Amazon and 5.40 on coPapers. The bottleneck changes with the graph. The Barnes-Hut walk dominates Amazon. coPapers has over 30 million stored entries, and its probability stage plus repulsion walk account for about 97 percent of the OpenCilk phase time. Its degree varies from one to 3,299, so equal-sized chunks can contain unequal work.
+
+SLIDE 5 | 2:55–3:55 — TRADE-OFFS AND LESSONS
+On full k49, sequential Barnes-Hut is 16.25 times faster than sequential exact repulsion. On deterministic subsets, direct summation is faster at 320 points, the two methods are essentially tied around 384, and Barnes-Hut is modestly ahead by 448. The leaf sweep supports target eight: 108.47 milliseconds versus 109.19 for sixteen; larger leaves make the walk slower. The original coPapers predictions were 27.8 to 57.4 percent above measured totals, using the prediction as the percentage denominator. I preserved those pre-run estimates rather than tuning them after the experiment. One analysis bug mixed a theta-zero diagnostic into theta-half performance data; filtering by theta fixed it. ChatGPT assisted with code reading, analysis and drafting; its first scaling estimates were too high, which I caught against the measured CSVs.
+
+CLOSING LINE
+The main lesson is that parallel speedup depends on both the algorithm and the graph's structure: sparse degree variation and Barnes-Hut traversal shape the bottleneck as much as the worker count.
