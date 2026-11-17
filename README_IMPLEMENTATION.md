@@ -73,13 +73,6 @@ cost. Raw measurements are in results/leaf_size_sweep.csv.
 
 ## Final submission files
 
-The final report and five-slide presentation are provided as downloadable exports
-in the accompanying ChatGPT response. Save the PDF and PPTX into
-`deliverables/` in the local checkout before considering the repository to
-contain the complete binary submission package. The timed speaker notes and
-package README are committed in that directory.
-
-The report and presentation use the committed analysis summaries, benchmark
-logs, crossover measurements and leaf-size sweep. The original pre-run
-coPapersDBLP estimates are retained and their deviations from measurement are
-discussed explicitly. See `deliverables/README.md` for the handoff notes.
+The report, five-slide presentation, speaker notes, and supporting figures are
+in `deliverables/`. See `deliverables/README.md` for the file inventory and
+experimental caveats.
