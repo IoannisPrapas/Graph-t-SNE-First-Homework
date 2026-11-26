@@ -1,0 +1,20 @@
+GRAPH t-SNE — FOUR-MINUTE PRESENTATION NOTES
+Target duration: approximately 3:50–4:00. Use the slide numbers as cues; explain the story rather than reading every number.
+
+SLIDE 1 | 0:00–0:30 — THE TASK
+This project computes the t-SNE gradient at the supplied embedding Y-zero for three sparse graphs. The attractive force uses graph edges; repulsion is dense because each point interacts with every other point. I implemented sequential, Pthreads, OpenMP and OpenCilk versions, and compared direct repulsion with Barnes–Hut.
+
+SLIDE 2 | 0:30–1:20 — IMPLEMENTATION AND PARALLELISM
+Probability rows are processed independently using entropy bisection, then symmetrized in CSC order. Attraction gives each node a task that scans its sparse neighbors. The fixed-depth quadtree uses Morton keys and atomic leaf counts/cursors to create contiguous leaf ranges; leaf centers are reduced bottom-up. Repulsion gives each target point an independent tree walk. Pthreads use contiguous chunks, OpenMP uses static scheduling, and OpenCilk uses cilk_for. At eight workers, OpenCilk speedups over the sequential baseline are 5.14 times on k49, 6.30 on com-Amazon and 5.40 on coPapersDBLP.
+
+SLIDE 3 | 1:20–2:00 — CORRECTNESS
+The executable compares intermediate arrays with the supplied references. Repulsive-force errors are 0.59–0.81 percent and normalization errors are 0.36–0.51 percent. Attractive-force errors are close to machine precision on the unweighted graphs. I disclose that k49's maximum absolute beta error is 1.22 times 10 to the minus 4, slightly above the nominal 10 to the minus 4 guide, though its relative beta error is 4.53 times 10 to the minus 6.
+
+SLIDE 4 | 2:00–2:50 — EXACT VERSUS BARNES–HUT
+Both methods were timed on deterministic subsets of the same k49 coordinates, including tree construction and center calculation in Barnes–Hut's time. Exact summation is faster at 320 points; the medians are effectively tied at 384; by 448 Barnes–Hut has a small lead. We therefore report an approximate 384–448 point crossover for this implementation and machine, not a universal threshold. At the full 38,547-point k49 size, Barnes–Hut takes about 110 milliseconds versus 1.64 seconds for exact repulsion, approximately fifteen times faster.
+
+SLIDE 5 | 2:50–4:00 — TUNING, PREDICTIONS AND LESSONS
+The leaf-size sweep gives 108.47 milliseconds for target 8 and 109.19 for 16, just 0.66 percent slower; the tree walk dominates. Before running coPapersDBLP, the phase estimates were made from the smaller graphs. Across 13 backend/thread configurations, actual totals were 27.8 to 57.4 percent below predictions when normalized by the predicted totals. For eight-worker OpenCilk, the prediction was 1,107 milliseconds and the measured time was 596 milliseconds. The simple scaling factors and assumption of similar mean tree visits were too aggressive for this graph. One analysis bug was caught: a theta-zero exactness diagnostic had leaked into theta-half timing summaries. Comparing 231 raw rows with 230 theta-half rows exposed it; the analysis now filters on theta before aggregating.
+
+CLOSING LINE
+The main lesson is that performance depends on both the parallel runtime and graph structure: sparse degree variation and Barnes–Hut traversal shape the bottlenecks as much as the worker count.

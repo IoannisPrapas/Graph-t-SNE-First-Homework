@@ -1,2 +1,17 @@
 starter/readdata
 *.o
+
+# Local build files
+/build/
+
+# Downloaded installation packages
+*.deb
+
+# Local VS Code configuration
+.vscode/
+
+# Local Python analysis environment
+.venv/
+
+# Ignore Windows download metadata
+*:Zone.Identifier

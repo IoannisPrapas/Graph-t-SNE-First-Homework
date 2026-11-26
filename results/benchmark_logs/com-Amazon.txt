@@ -1,0 +1,234 @@
+Sequential: repetition=1
+graph=com-Amazon backend=sequential mode=barnes-hut threads=1 n=334863 nnz=1851744 theta=0.5
+tree_depth=8 grid=256 mean_visits=537.15 max_visits=634
+errors: beta_max_abs=0.000000e+00 beta_rel=0.000000e+00 Fattr_rel=1.720405e-15 Frep_rel=8.126326e-03 Z_rel=4.830266e-03
+seconds: read=0.121274 P=0.099976 attraction=0.007143 tree=0.009088 centers=0.000939 walk=1.489133 exact=0.000000 gradient=0.002396
+saved results/com-Amazon-sequential-bh.csv and results/timings.csv
+Sequential: repetition=2
+graph=com-Amazon backend=sequential mode=barnes-hut threads=1 n=334863 nnz=1851744 theta=0.5
+tree_depth=8 grid=256 mean_visits=537.15 max_visits=634
+errors: beta_max_abs=0.000000e+00 beta_rel=0.000000e+00 Fattr_rel=1.720405e-15 Frep_rel=8.126326e-03 Z_rel=4.830266e-03
+seconds: read=0.112463 P=0.098949 attraction=0.006843 tree=0.009253 centers=0.000912 walk=1.501262 exact=0.000000 gradient=0.001658
+saved results/com-Amazon-sequential-bh.csv and results/timings.csv
+Sequential: repetition=3
+graph=com-Amazon backend=sequential mode=barnes-hut threads=1 n=334863 nnz=1851744 theta=0.5
+tree_depth=8 grid=256 mean_visits=537.15 max_visits=634
+errors: beta_max_abs=0.000000e+00 beta_rel=0.000000e+00 Fattr_rel=1.720405e-15 Frep_rel=8.126326e-03 Z_rel=4.830266e-03
+seconds: read=0.110163 P=0.095709 attraction=0.007706 tree=0.009475 centers=0.000961 walk=1.572658 exact=0.000000 gradient=0.002537
+saved results/com-Amazon-sequential-bh.csv and results/timings.csv
+pthreads: threads=1 repetition=1
+graph=com-Amazon backend=pthreads mode=barnes-hut threads=1 n=334863 nnz=1851744 theta=0.5
+tree_depth=8 grid=256 mean_visits=537.15 max_visits=634
+errors: beta_max_abs=0.000000e+00 beta_rel=0.000000e+00 Fattr_rel=1.720405e-15 Frep_rel=8.126326e-03 Z_rel=4.830266e-03
+seconds: read=0.107909 P=0.111383 attraction=0.006989 tree=0.009447 centers=0.001246 walk=1.531378 exact=0.000000 gradient=0.002538
+saved results/com-Amazon-pthreads-bh.csv and results/timings.csv
+pthreads: threads=1 repetition=2
+graph=com-Amazon backend=pthreads mode=barnes-hut threads=1 n=334863 nnz=1851744 theta=0.5
+tree_depth=8 grid=256 mean_visits=537.15 max_visits=634
+errors: beta_max_abs=0.000000e+00 beta_rel=0.000000e+00 Fattr_rel=1.720405e-15 Frep_rel=8.126326e-03 Z_rel=4.830266e-03
+seconds: read=0.109602 P=0.095912 attraction=0.006665 tree=0.009227 centers=0.001157 walk=1.444557 exact=0.000000 gradient=0.002163
+saved results/com-Amazon-pthreads-bh.csv and results/timings.csv
+pthreads: threads=1 repetition=3
+graph=com-Amazon backend=pthreads mode=barnes-hut threads=1 n=334863 nnz=1851744 theta=0.5
+tree_depth=8 grid=256 mean_visits=537.15 max_visits=634
+errors: beta_max_abs=0.000000e+00 beta_rel=0.000000e+00 Fattr_rel=1.720405e-15 Frep_rel=8.126326e-03 Z_rel=4.830266e-03
+seconds: read=0.107060 P=0.100241 attraction=0.007258 tree=0.009282 centers=0.000947 walk=1.461571 exact=0.000000 gradient=0.002755
+saved results/com-Amazon-pthreads-bh.csv and results/timings.csv
+pthreads: threads=2 repetition=1
+graph=com-Amazon backend=pthreads mode=barnes-hut threads=2 n=334863 nnz=1851744 theta=0.5
+tree_depth=8 grid=256 mean_visits=537.15 max_visits=634
+errors: beta_max_abs=0.000000e+00 beta_rel=0.000000e+00 Fattr_rel=1.720405e-15 Frep_rel=8.126326e-03 Z_rel=4.830266e-03
+seconds: read=0.108830 P=0.054407 attraction=0.004235 tree=0.007433 centers=0.001588 walk=0.698990 exact=0.000000 gradient=0.001113
+saved results/com-Amazon-pthreads-bh.csv and results/timings.csv
+pthreads: threads=2 repetition=2
+graph=com-Amazon backend=pthreads mode=barnes-hut threads=2 n=334863 nnz=1851744 theta=0.5
+tree_depth=8 grid=256 mean_visits=537.15 max_visits=634
+errors: beta_max_abs=0.000000e+00 beta_rel=0.000000e+00 Fattr_rel=1.720405e-15 Frep_rel=8.126326e-03 Z_rel=4.830266e-03
+seconds: read=0.108866 P=0.056973 attraction=0.003808 tree=0.007392 centers=0.001243 walk=0.690450 exact=0.000000 gradient=0.001542
+saved results/com-Amazon-pthreads-bh.csv and results/timings.csv
+pthreads: threads=2 repetition=3
+graph=com-Amazon backend=pthreads mode=barnes-hut threads=2 n=334863 nnz=1851744 theta=0.5
+tree_depth=8 grid=256 mean_visits=537.15 max_visits=634
+errors: beta_max_abs=0.000000e+00 beta_rel=0.000000e+00 Fattr_rel=1.720405e-15 Frep_rel=8.126326e-03 Z_rel=4.830266e-03
+seconds: read=0.108321 P=0.057546 attraction=0.003803 tree=0.007182 centers=0.001916 walk=0.691224 exact=0.000000 gradient=0.001062
+saved results/com-Amazon-pthreads-bh.csv and results/timings.csv
+pthreads: threads=4 repetition=1
+graph=com-Amazon backend=pthreads mode=barnes-hut threads=4 n=334863 nnz=1851744 theta=0.5
+tree_depth=8 grid=256 mean_visits=537.15 max_visits=634
+errors: beta_max_abs=0.000000e+00 beta_rel=0.000000e+00 Fattr_rel=1.720405e-15 Frep_rel=8.126326e-03 Z_rel=4.830266e-03
+seconds: read=0.115369 P=0.035368 attraction=0.002274 tree=0.004871 centers=0.001498 walk=0.332537 exact=0.000000 gradient=0.000993
+saved results/com-Amazon-pthreads-bh.csv and results/timings.csv
+pthreads: threads=4 repetition=2
+graph=com-Amazon backend=pthreads mode=barnes-hut threads=4 n=334863 nnz=1851744 theta=0.5
+tree_depth=8 grid=256 mean_visits=537.15 max_visits=634
+errors: beta_max_abs=0.000000e+00 beta_rel=0.000000e+00 Fattr_rel=1.720405e-15 Frep_rel=8.126326e-03 Z_rel=4.830266e-03
+seconds: read=0.106163 P=0.030548 attraction=0.002330 tree=0.004822 centers=0.001205 walk=0.349322 exact=0.000000 gradient=0.001117
+saved results/com-Amazon-pthreads-bh.csv and results/timings.csv
+pthreads: threads=4 repetition=3
+graph=com-Amazon backend=pthreads mode=barnes-hut threads=4 n=334863 nnz=1851744 theta=0.5
+tree_depth=8 grid=256 mean_visits=537.15 max_visits=634
+errors: beta_max_abs=0.000000e+00 beta_rel=0.000000e+00 Fattr_rel=1.720405e-15 Frep_rel=8.126326e-03 Z_rel=4.830266e-03
+seconds: read=0.101584 P=0.034647 attraction=0.002232 tree=0.005216 centers=0.001537 walk=0.340370 exact=0.000000 gradient=0.000920
+saved results/com-Amazon-pthreads-bh.csv and results/timings.csv
+pthreads: threads=8 repetition=1
+graph=com-Amazon backend=pthreads mode=barnes-hut threads=8 n=334863 nnz=1851744 theta=0.5
+tree_depth=8 grid=256 mean_visits=537.15 max_visits=634
+errors: beta_max_abs=0.000000e+00 beta_rel=0.000000e+00 Fattr_rel=1.720405e-15 Frep_rel=8.126326e-03 Z_rel=4.830266e-03
+seconds: read=0.103563 P=0.025920 attraction=0.002165 tree=0.004360 centers=0.002094 walk=0.221141 exact=0.000000 gradient=0.000762
+saved results/com-Amazon-pthreads-bh.csv and results/timings.csv
+pthreads: threads=8 repetition=2
+graph=com-Amazon backend=pthreads mode=barnes-hut threads=8 n=334863 nnz=1851744 theta=0.5
+tree_depth=8 grid=256 mean_visits=537.15 max_visits=634
+errors: beta_max_abs=0.000000e+00 beta_rel=0.000000e+00 Fattr_rel=1.720405e-15 Frep_rel=8.126326e-03 Z_rel=4.830266e-03
+seconds: read=0.103053 P=0.032215 attraction=0.003290 tree=0.004601 centers=0.002648 walk=0.218593 exact=0.000000 gradient=0.000990
+saved results/com-Amazon-pthreads-bh.csv and results/timings.csv
+pthreads: threads=8 repetition=3
+graph=com-Amazon backend=pthreads mode=barnes-hut threads=8 n=334863 nnz=1851744 theta=0.5
+tree_depth=8 grid=256 mean_visits=537.15 max_visits=634
+errors: beta_max_abs=0.000000e+00 beta_rel=0.000000e+00 Fattr_rel=1.720405e-15 Frep_rel=8.126326e-03 Z_rel=4.830266e-03
+seconds: read=0.101157 P=0.029454 attraction=0.001977 tree=0.004963 centers=0.003417 walk=0.215313 exact=0.000000 gradient=0.001004
+saved results/com-Amazon-pthreads-bh.csv and results/timings.csv
+openmp: threads=1 repetition=1
+graph=com-Amazon backend=openmp mode=barnes-hut threads=1 n=334863 nnz=1851744 theta=0.5
+tree_depth=8 grid=256 mean_visits=537.15 max_visits=634
+errors: beta_max_abs=0.000000e+00 beta_rel=0.000000e+00 Fattr_rel=1.720405e-15 Frep_rel=8.126326e-03 Z_rel=4.830266e-03
+seconds: read=0.103805 P=0.094952 attraction=0.006993 tree=0.009230 centers=0.000916 walk=1.471678 exact=0.000000 gradient=0.002930
+saved results/com-Amazon-openmp-bh.csv and results/timings.csv
+openmp: threads=1 repetition=2
+graph=com-Amazon backend=openmp mode=barnes-hut threads=1 n=334863 nnz=1851744 theta=0.5
+tree_depth=8 grid=256 mean_visits=537.15 max_visits=634
+errors: beta_max_abs=0.000000e+00 beta_rel=0.000000e+00 Fattr_rel=1.720405e-15 Frep_rel=8.126326e-03 Z_rel=4.830266e-03
+seconds: read=0.111290 P=0.100567 attraction=0.009298 tree=0.008996 centers=0.000928 walk=1.482643 exact=0.000000 gradient=0.002116
+saved results/com-Amazon-openmp-bh.csv and results/timings.csv
+openmp: threads=1 repetition=3
+graph=com-Amazon backend=openmp mode=barnes-hut threads=1 n=334863 nnz=1851744 theta=0.5
+tree_depth=8 grid=256 mean_visits=537.15 max_visits=634
+errors: beta_max_abs=0.000000e+00 beta_rel=0.000000e+00 Fattr_rel=1.720405e-15 Frep_rel=8.126326e-03 Z_rel=4.830266e-03
+seconds: read=0.105924 P=0.098314 attraction=0.006593 tree=0.009693 centers=0.000908 walk=1.477340 exact=0.000000 gradient=0.001933
+saved results/com-Amazon-openmp-bh.csv and results/timings.csv
+openmp: threads=2 repetition=1
+graph=com-Amazon backend=openmp mode=barnes-hut threads=2 n=334863 nnz=1851744 theta=0.5
+tree_depth=8 grid=256 mean_visits=537.15 max_visits=634
+errors: beta_max_abs=0.000000e+00 beta_rel=0.000000e+00 Fattr_rel=1.720405e-15 Frep_rel=8.126326e-03 Z_rel=4.830266e-03
+seconds: read=0.108082 P=0.054623 attraction=0.003642 tree=0.006813 centers=0.000608 walk=0.687096 exact=0.000000 gradient=0.001195
+saved results/com-Amazon-openmp-bh.csv and results/timings.csv
+openmp: threads=2 repetition=2
+graph=com-Amazon backend=openmp mode=barnes-hut threads=2 n=334863 nnz=1851744 theta=0.5
+tree_depth=8 grid=256 mean_visits=537.15 max_visits=634
+errors: beta_max_abs=0.000000e+00 beta_rel=0.000000e+00 Fattr_rel=1.720405e-15 Frep_rel=8.126326e-03 Z_rel=4.830266e-03
+seconds: read=0.104650 P=0.055619 attraction=0.004156 tree=0.007225 centers=0.000568 walk=0.692452 exact=0.000000 gradient=0.001961
+saved results/com-Amazon-openmp-bh.csv and results/timings.csv
+openmp: threads=2 repetition=3
+graph=com-Amazon backend=openmp mode=barnes-hut threads=2 n=334863 nnz=1851744 theta=0.5
+tree_depth=8 grid=256 mean_visits=537.15 max_visits=634
+errors: beta_max_abs=0.000000e+00 beta_rel=0.000000e+00 Fattr_rel=1.720405e-15 Frep_rel=8.126326e-03 Z_rel=4.830266e-03
+seconds: read=0.105273 P=0.055825 attraction=0.003584 tree=0.007524 centers=0.000500 walk=0.696016 exact=0.000000 gradient=0.001406
+saved results/com-Amazon-openmp-bh.csv and results/timings.csv
+openmp: threads=4 repetition=1
+graph=com-Amazon backend=openmp mode=barnes-hut threads=4 n=334863 nnz=1851744 theta=0.5
+tree_depth=8 grid=256 mean_visits=537.15 max_visits=634
+errors: beta_max_abs=0.000000e+00 beta_rel=0.000000e+00 Fattr_rel=1.720405e-15 Frep_rel=8.126326e-03 Z_rel=4.830266e-03
+seconds: read=0.115050 P=0.039610 attraction=0.002404 tree=0.005314 centers=0.000848 walk=0.337120 exact=0.000000 gradient=0.000860
+saved results/com-Amazon-openmp-bh.csv and results/timings.csv
+openmp: threads=4 repetition=2
+graph=com-Amazon backend=openmp mode=barnes-hut threads=4 n=334863 nnz=1851744 theta=0.5
+tree_depth=8 grid=256 mean_visits=537.15 max_visits=634
+errors: beta_max_abs=0.000000e+00 beta_rel=0.000000e+00 Fattr_rel=1.720405e-15 Frep_rel=8.126326e-03 Z_rel=4.830266e-03
+seconds: read=0.101936 P=0.031809 attraction=0.002272 tree=0.004997 centers=0.000347 walk=0.340493 exact=0.000000 gradient=0.000564
+saved results/com-Amazon-openmp-bh.csv and results/timings.csv
+openmp: threads=4 repetition=3
+graph=com-Amazon backend=openmp mode=barnes-hut threads=4 n=334863 nnz=1851744 theta=0.5
+tree_depth=8 grid=256 mean_visits=537.15 max_visits=634
+errors: beta_max_abs=0.000000e+00 beta_rel=0.000000e+00 Fattr_rel=1.720405e-15 Frep_rel=8.126326e-03 Z_rel=4.830266e-03
+seconds: read=0.108798 P=0.035115 attraction=0.002404 tree=0.004607 centers=0.000256 walk=0.341528 exact=0.000000 gradient=0.001000
+saved results/com-Amazon-openmp-bh.csv and results/timings.csv
+openmp: threads=8 repetition=1
+graph=com-Amazon backend=openmp mode=barnes-hut threads=8 n=334863 nnz=1851744 theta=0.5
+tree_depth=8 grid=256 mean_visits=537.15 max_visits=634
+errors: beta_max_abs=0.000000e+00 beta_rel=0.000000e+00 Fattr_rel=1.720405e-15 Frep_rel=8.126326e-03 Z_rel=4.830266e-03
+seconds: read=0.106225 P=0.053802 attraction=0.001965 tree=0.004337 centers=0.000410 walk=0.250163 exact=0.000000 gradient=0.000964
+saved results/com-Amazon-openmp-bh.csv and results/timings.csv
+openmp: threads=8 repetition=2
+graph=com-Amazon backend=openmp mode=barnes-hut threads=8 n=334863 nnz=1851744 theta=0.5
+tree_depth=8 grid=256 mean_visits=537.15 max_visits=634
+errors: beta_max_abs=0.000000e+00 beta_rel=0.000000e+00 Fattr_rel=1.720405e-15 Frep_rel=8.126326e-03 Z_rel=4.830266e-03
+seconds: read=0.103185 P=0.051237 attraction=0.001959 tree=0.004651 centers=0.000297 walk=0.238939 exact=0.000000 gradient=0.000482
+saved results/com-Amazon-openmp-bh.csv and results/timings.csv
+openmp: threads=8 repetition=3
+graph=com-Amazon backend=openmp mode=barnes-hut threads=8 n=334863 nnz=1851744 theta=0.5
+tree_depth=8 grid=256 mean_visits=537.15 max_visits=634
+errors: beta_max_abs=0.000000e+00 beta_rel=0.000000e+00 Fattr_rel=1.720405e-15 Frep_rel=8.126326e-03 Z_rel=4.830266e-03
+seconds: read=0.100931 P=0.053092 attraction=0.002237 tree=0.005037 centers=0.000271 walk=0.399549 exact=0.000000 gradient=0.002607
+saved results/com-Amazon-openmp-bh.csv and results/timings.csv
+opencilk: threads=1 repetition=1
+graph=com-Amazon backend=opencilk mode=barnes-hut threads=1 n=334863 nnz=1851744 theta=0.5
+tree_depth=8 grid=256 mean_visits=537.15 max_visits=634
+errors: beta_max_abs=0.000000e+00 beta_rel=0.000000e+00 Fattr_rel=1.720405e-15 Frep_rel=8.126326e-03 Z_rel=4.830266e-03
+seconds: read=0.105365 P=0.102067 attraction=0.006416 tree=0.009236 centers=0.001262 walk=1.585094 exact=0.000000 gradient=0.001725
+saved results/com-Amazon-opencilk-bh.csv and results/timings.csv
+opencilk: threads=1 repetition=2
+graph=com-Amazon backend=opencilk mode=barnes-hut threads=1 n=334863 nnz=1851744 theta=0.5
+tree_depth=8 grid=256 mean_visits=537.15 max_visits=634
+errors: beta_max_abs=0.000000e+00 beta_rel=0.000000e+00 Fattr_rel=1.720405e-15 Frep_rel=8.126326e-03 Z_rel=4.830266e-03
+seconds: read=0.107804 P=0.101362 attraction=0.006025 tree=0.008915 centers=0.001000 walk=1.476985 exact=0.000000 gradient=0.002035
+saved results/com-Amazon-opencilk-bh.csv and results/timings.csv
+opencilk: threads=1 repetition=3
+graph=com-Amazon backend=opencilk mode=barnes-hut threads=1 n=334863 nnz=1851744 theta=0.5
+tree_depth=8 grid=256 mean_visits=537.15 max_visits=634
+errors: beta_max_abs=0.000000e+00 beta_rel=0.000000e+00 Fattr_rel=1.720405e-15 Frep_rel=8.126326e-03 Z_rel=4.830266e-03
+seconds: read=0.105991 P=0.108943 attraction=0.005569 tree=0.008861 centers=0.000923 walk=1.511831 exact=0.000000 gradient=0.001731
+saved results/com-Amazon-opencilk-bh.csv and results/timings.csv
+opencilk: threads=2 repetition=1
+graph=com-Amazon backend=opencilk mode=barnes-hut threads=2 n=334863 nnz=1851744 theta=0.5
+tree_depth=8 grid=256 mean_visits=537.15 max_visits=634
+errors: beta_max_abs=0.000000e+00 beta_rel=0.000000e+00 Fattr_rel=1.720405e-15 Frep_rel=8.126326e-03 Z_rel=4.830266e-03
+seconds: read=0.106483 P=0.058002 attraction=0.003663 tree=0.007108 centers=0.000509 walk=0.717171 exact=0.000000 gradient=0.001253
+saved results/com-Amazon-opencilk-bh.csv and results/timings.csv
+opencilk: threads=2 repetition=2
+graph=com-Amazon backend=opencilk mode=barnes-hut threads=2 n=334863 nnz=1851744 theta=0.5
+tree_depth=8 grid=256 mean_visits=537.15 max_visits=634
+errors: beta_max_abs=0.000000e+00 beta_rel=0.000000e+00 Fattr_rel=1.720405e-15 Frep_rel=8.126326e-03 Z_rel=4.830266e-03
+seconds: read=0.103772 P=0.056710 attraction=0.003384 tree=0.007122 centers=0.000528 walk=0.712360 exact=0.000000 gradient=0.000866
+saved results/com-Amazon-opencilk-bh.csv and results/timings.csv
+opencilk: threads=2 repetition=3
+graph=com-Amazon backend=opencilk mode=barnes-hut threads=2 n=334863 nnz=1851744 theta=0.5
+tree_depth=8 grid=256 mean_visits=537.15 max_visits=634
+errors: beta_max_abs=0.000000e+00 beta_rel=0.000000e+00 Fattr_rel=1.720405e-15 Frep_rel=8.126326e-03 Z_rel=4.830266e-03
+seconds: read=0.107532 P=0.057487 attraction=0.003301 tree=0.006838 centers=0.000552 walk=0.712910 exact=0.000000 gradient=0.001899
+saved results/com-Amazon-opencilk-bh.csv and results/timings.csv
+opencilk: threads=4 repetition=1
+graph=com-Amazon backend=opencilk mode=barnes-hut threads=4 n=334863 nnz=1851744 theta=0.5
+tree_depth=8 grid=256 mean_visits=537.15 max_visits=634
+errors: beta_max_abs=0.000000e+00 beta_rel=0.000000e+00 Fattr_rel=1.720405e-15 Frep_rel=8.126326e-03 Z_rel=4.830266e-03
+seconds: read=0.103636 P=0.032870 attraction=0.001932 tree=0.004580 centers=0.000331 walk=0.359467 exact=0.000000 gradient=0.000600
+saved results/com-Amazon-opencilk-bh.csv and results/timings.csv
+opencilk: threads=4 repetition=2
+graph=com-Amazon backend=opencilk mode=barnes-hut threads=4 n=334863 nnz=1851744 theta=0.5
+tree_depth=8 grid=256 mean_visits=537.15 max_visits=634
+errors: beta_max_abs=0.000000e+00 beta_rel=0.000000e+00 Fattr_rel=1.720405e-15 Frep_rel=8.126326e-03 Z_rel=4.830266e-03
+seconds: read=0.106935 P=0.035134 attraction=0.001817 tree=0.004651 centers=0.000308 walk=0.355151 exact=0.000000 gradient=0.000495
+saved results/com-Amazon-opencilk-bh.csv and results/timings.csv
+opencilk: threads=4 repetition=3
+graph=com-Amazon backend=opencilk mode=barnes-hut threads=4 n=334863 nnz=1851744 theta=0.5
+tree_depth=8 grid=256 mean_visits=537.15 max_visits=634
+errors: beta_max_abs=0.000000e+00 beta_rel=0.000000e+00 Fattr_rel=1.720405e-15 Frep_rel=8.126326e-03 Z_rel=4.830266e-03
+seconds: read=0.102404 P=0.030368 attraction=0.001828 tree=0.004611 centers=0.000301 walk=0.356421 exact=0.000000 gradient=0.000478
+saved results/com-Amazon-opencilk-bh.csv and results/timings.csv
+opencilk: threads=8 repetition=1
+graph=com-Amazon backend=opencilk mode=barnes-hut threads=8 n=334863 nnz=1851744 theta=0.5
+tree_depth=8 grid=256 mean_visits=537.15 max_visits=634
+errors: beta_max_abs=0.000000e+00 beta_rel=0.000000e+00 Fattr_rel=1.720405e-15 Frep_rel=8.126326e-03 Z_rel=4.830266e-03
+seconds: read=0.105876 P=0.024836 attraction=0.001171 tree=0.003689 centers=0.000469 walk=0.222812 exact=0.000000 gradient=0.000603
+saved results/com-Amazon-opencilk-bh.csv and results/timings.csv
+opencilk: threads=8 repetition=2
+graph=com-Amazon backend=opencilk mode=barnes-hut threads=8 n=334863 nnz=1851744 theta=0.5
+tree_depth=8 grid=256 mean_visits=537.15 max_visits=634
+errors: beta_max_abs=0.000000e+00 beta_rel=0.000000e+00 Fattr_rel=1.720405e-15 Frep_rel=8.126326e-03 Z_rel=4.830266e-03
+seconds: read=0.104802 P=0.029339 attraction=0.001255 tree=0.005034 centers=0.000384 walk=0.228804 exact=0.000000 gradient=0.000474
+saved results/com-Amazon-opencilk-bh.csv and results/timings.csv
+opencilk: threads=8 repetition=3
+graph=com-Amazon backend=opencilk mode=barnes-hut threads=8 n=334863 nnz=1851744 theta=0.5
+tree_depth=8 grid=256 mean_visits=537.15 max_visits=634
+errors: beta_max_abs=0.000000e+00 beta_rel=0.000000e+00 Fattr_rel=1.720405e-15 Frep_rel=8.126326e-03 Z_rel=4.830266e-03
+seconds: read=0.111371 P=0.027959 attraction=0.001304 tree=0.003947 centers=0.000263 walk=0.223665 exact=0.000000 gradient=0.000348
+saved results/com-Amazon-opencilk-bh.csv and results/timings.csv

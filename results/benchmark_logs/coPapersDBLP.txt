@@ -1,0 +1,234 @@
+Sequential: repetition=1
+graph=coPapersDBLP backend=sequential mode=barnes-hut threads=1 n=540486 nnz=30491458 theta=0.5
+tree_depth=8 grid=256 mean_visits=541.82 max_visits=633
+errors: beta_max_abs=0.000000e+00 beta_rel=0.000000e+00 Fattr_rel=2.428634e-15 Frep_rel=5.872217e-03 Z_rel=3.616832e-03
+seconds: read=1.110037 P=1.472093 attraction=0.042763 tree=0.012431 centers=0.001695 walk=1.839723 exact=0.000000 gradient=0.002685
+saved results/coPapersDBLP-sequential-bh.csv and results/timings.csv
+Sequential: repetition=2
+graph=coPapersDBLP backend=sequential mode=barnes-hut threads=1 n=540486 nnz=30491458 theta=0.5
+tree_depth=8 grid=256 mean_visits=541.82 max_visits=633
+errors: beta_max_abs=0.000000e+00 beta_rel=0.000000e+00 Fattr_rel=2.428634e-15 Frep_rel=5.872217e-03 Z_rel=3.616832e-03
+seconds: read=0.901024 P=1.144305 attraction=0.046528 tree=0.013172 centers=0.001852 walk=1.865370 exact=0.000000 gradient=0.004332
+saved results/coPapersDBLP-sequential-bh.csv and results/timings.csv
+Sequential: repetition=3
+graph=coPapersDBLP backend=sequential mode=barnes-hut threads=1 n=540486 nnz=30491458 theta=0.5
+tree_depth=8 grid=256 mean_visits=541.82 max_visits=633
+errors: beta_max_abs=0.000000e+00 beta_rel=0.000000e+00 Fattr_rel=2.428634e-15 Frep_rel=5.872217e-03 Z_rel=3.616832e-03
+seconds: read=0.890554 P=1.154007 attraction=0.039314 tree=0.012409 centers=0.001689 walk=2.007503 exact=0.000000 gradient=0.003236
+saved results/coPapersDBLP-sequential-bh.csv and results/timings.csv
+pthreads: threads=1 repetition=1
+graph=coPapersDBLP backend=pthreads mode=barnes-hut threads=1 n=540486 nnz=30491458 theta=0.5
+tree_depth=8 grid=256 mean_visits=541.82 max_visits=633
+errors: beta_max_abs=0.000000e+00 beta_rel=0.000000e+00 Fattr_rel=2.428634e-15 Frep_rel=5.872217e-03 Z_rel=3.616832e-03
+seconds: read=1.030236 P=1.120289 attraction=0.037298 tree=0.017332 centers=0.006265 walk=1.916857 exact=0.000000 gradient=0.004876
+saved results/coPapersDBLP-pthreads-bh.csv and results/timings.csv
+pthreads: threads=1 repetition=2
+graph=coPapersDBLP backend=pthreads mode=barnes-hut threads=1 n=540486 nnz=30491458 theta=0.5
+tree_depth=8 grid=256 mean_visits=541.82 max_visits=633
+errors: beta_max_abs=0.000000e+00 beta_rel=0.000000e+00 Fattr_rel=2.428634e-15 Frep_rel=5.872217e-03 Z_rel=3.616832e-03
+seconds: read=0.933397 P=1.206786 attraction=0.045820 tree=0.012914 centers=0.001900 walk=1.920077 exact=0.000000 gradient=0.003824
+saved results/coPapersDBLP-pthreads-bh.csv and results/timings.csv
+pthreads: threads=1 repetition=3
+graph=coPapersDBLP backend=pthreads mode=barnes-hut threads=1 n=540486 nnz=30491458 theta=0.5
+tree_depth=8 grid=256 mean_visits=541.82 max_visits=633
+errors: beta_max_abs=0.000000e+00 beta_rel=0.000000e+00 Fattr_rel=2.428634e-15 Frep_rel=5.872217e-03 Z_rel=3.616832e-03
+seconds: read=1.031285 P=1.099371 attraction=0.043308 tree=0.013275 centers=0.001616 walk=1.912140 exact=0.000000 gradient=0.003933
+saved results/coPapersDBLP-pthreads-bh.csv and results/timings.csv
+pthreads: threads=2 repetition=1
+graph=coPapersDBLP backend=pthreads mode=barnes-hut threads=2 n=540486 nnz=30491458 theta=0.5
+tree_depth=8 grid=256 mean_visits=541.82 max_visits=633
+errors: beta_max_abs=0.000000e+00 beta_rel=0.000000e+00 Fattr_rel=2.428634e-15 Frep_rel=5.872217e-03 Z_rel=3.616832e-03
+seconds: read=0.946973 P=0.905888 attraction=0.036465 tree=0.008522 centers=0.001679 walk=0.939301 exact=0.000000 gradient=0.001574
+saved results/coPapersDBLP-pthreads-bh.csv and results/timings.csv
+pthreads: threads=2 repetition=2
+graph=coPapersDBLP backend=pthreads mode=barnes-hut threads=2 n=540486 nnz=30491458 theta=0.5
+tree_depth=8 grid=256 mean_visits=541.82 max_visits=633
+errors: beta_max_abs=0.000000e+00 beta_rel=0.000000e+00 Fattr_rel=2.428634e-15 Frep_rel=5.872217e-03 Z_rel=3.616832e-03
+seconds: read=1.017299 P=0.886064 attraction=0.030377 tree=0.008468 centers=0.001765 walk=0.958886 exact=0.000000 gradient=0.002291
+saved results/coPapersDBLP-pthreads-bh.csv and results/timings.csv
+pthreads: threads=2 repetition=3
+graph=coPapersDBLP backend=pthreads mode=barnes-hut threads=2 n=540486 nnz=30491458 theta=0.5
+tree_depth=8 grid=256 mean_visits=541.82 max_visits=633
+errors: beta_max_abs=0.000000e+00 beta_rel=0.000000e+00 Fattr_rel=2.428634e-15 Frep_rel=5.872217e-03 Z_rel=3.616832e-03
+seconds: read=1.024866 P=0.907913 attraction=0.028537 tree=0.008663 centers=0.001572 walk=0.932584 exact=0.000000 gradient=0.002544
+saved results/coPapersDBLP-pthreads-bh.csv and results/timings.csv
+pthreads: threads=4 repetition=1
+graph=coPapersDBLP backend=pthreads mode=barnes-hut threads=4 n=540486 nnz=30491458 theta=0.5
+tree_depth=8 grid=256 mean_visits=541.82 max_visits=633
+errors: beta_max_abs=0.000000e+00 beta_rel=0.000000e+00 Fattr_rel=2.428634e-15 Frep_rel=5.872217e-03 Z_rel=3.616832e-03
+seconds: read=0.943430 P=0.639697 attraction=0.018616 tree=0.005635 centers=0.001853 walk=0.476175 exact=0.000000 gradient=0.001440
+saved results/coPapersDBLP-pthreads-bh.csv and results/timings.csv
+pthreads: threads=4 repetition=2
+graph=coPapersDBLP backend=pthreads mode=barnes-hut threads=4 n=540486 nnz=30491458 theta=0.5
+tree_depth=8 grid=256 mean_visits=541.82 max_visits=633
+errors: beta_max_abs=0.000000e+00 beta_rel=0.000000e+00 Fattr_rel=2.428634e-15 Frep_rel=5.872217e-03 Z_rel=3.616832e-03
+seconds: read=1.039366 P=0.584520 attraction=0.018396 tree=0.005715 centers=0.002097 walk=0.463898 exact=0.000000 gradient=0.001049
+saved results/coPapersDBLP-pthreads-bh.csv and results/timings.csv
+pthreads: threads=4 repetition=3
+graph=coPapersDBLP backend=pthreads mode=barnes-hut threads=4 n=540486 nnz=30491458 theta=0.5
+tree_depth=8 grid=256 mean_visits=541.82 max_visits=633
+errors: beta_max_abs=0.000000e+00 beta_rel=0.000000e+00 Fattr_rel=2.428634e-15 Frep_rel=5.872217e-03 Z_rel=3.616832e-03
+seconds: read=0.915277 P=0.609443 attraction=0.018555 tree=0.008148 centers=0.002174 walk=0.471302 exact=0.000000 gradient=0.001030
+saved results/coPapersDBLP-pthreads-bh.csv and results/timings.csv
+pthreads: threads=8 repetition=1
+graph=coPapersDBLP backend=pthreads mode=barnes-hut threads=8 n=540486 nnz=30491458 theta=0.5
+tree_depth=8 grid=256 mean_visits=541.82 max_visits=633
+errors: beta_max_abs=0.000000e+00 beta_rel=0.000000e+00 Fattr_rel=2.428634e-15 Frep_rel=5.872217e-03 Z_rel=3.616832e-03
+seconds: read=0.872088 P=0.374079 attraction=0.014171 tree=0.005325 centers=0.002598 walk=0.312380 exact=0.000000 gradient=0.000932
+saved results/coPapersDBLP-pthreads-bh.csv and results/timings.csv
+pthreads: threads=8 repetition=2
+graph=coPapersDBLP backend=pthreads mode=barnes-hut threads=8 n=540486 nnz=30491458 theta=0.5
+tree_depth=8 grid=256 mean_visits=541.82 max_visits=633
+errors: beta_max_abs=0.000000e+00 beta_rel=0.000000e+00 Fattr_rel=2.428634e-15 Frep_rel=5.872217e-03 Z_rel=3.616832e-03
+seconds: read=0.939381 P=0.361316 attraction=0.014759 tree=0.005437 centers=0.002780 walk=0.323907 exact=0.000000 gradient=0.001183
+saved results/coPapersDBLP-pthreads-bh.csv and results/timings.csv
+pthreads: threads=8 repetition=3
+graph=coPapersDBLP backend=pthreads mode=barnes-hut threads=8 n=540486 nnz=30491458 theta=0.5
+tree_depth=8 grid=256 mean_visits=541.82 max_visits=633
+errors: beta_max_abs=0.000000e+00 beta_rel=0.000000e+00 Fattr_rel=2.428634e-15 Frep_rel=5.872217e-03 Z_rel=3.616832e-03
+seconds: read=0.955360 P=0.378452 attraction=0.017907 tree=0.005815 centers=0.002386 walk=0.348191 exact=0.000000 gradient=0.001142
+saved results/coPapersDBLP-pthreads-bh.csv and results/timings.csv
+openmp: threads=1 repetition=1
+graph=coPapersDBLP backend=openmp mode=barnes-hut threads=1 n=540486 nnz=30491458 theta=0.5
+tree_depth=8 grid=256 mean_visits=541.82 max_visits=633
+errors: beta_max_abs=0.000000e+00 beta_rel=0.000000e+00 Fattr_rel=2.428634e-15 Frep_rel=5.872217e-03 Z_rel=3.616832e-03
+seconds: read=0.917759 P=1.179395 attraction=0.056742 tree=0.015310 centers=0.003355 walk=2.004266 exact=0.000000 gradient=0.004975
+saved results/coPapersDBLP-openmp-bh.csv and results/timings.csv
+openmp: threads=1 repetition=2
+graph=coPapersDBLP backend=openmp mode=barnes-hut threads=1 n=540486 nnz=30491458 theta=0.5
+tree_depth=8 grid=256 mean_visits=541.82 max_visits=633
+errors: beta_max_abs=0.000000e+00 beta_rel=0.000000e+00 Fattr_rel=2.428634e-15 Frep_rel=5.872217e-03 Z_rel=3.616832e-03
+seconds: read=0.956083 P=1.117966 attraction=0.039623 tree=0.012632 centers=0.001583 walk=1.922676 exact=0.000000 gradient=0.004155
+saved results/coPapersDBLP-openmp-bh.csv and results/timings.csv
+openmp: threads=1 repetition=3
+graph=coPapersDBLP backend=openmp mode=barnes-hut threads=1 n=540486 nnz=30491458 theta=0.5
+tree_depth=8 grid=256 mean_visits=541.82 max_visits=633
+errors: beta_max_abs=0.000000e+00 beta_rel=0.000000e+00 Fattr_rel=2.428634e-15 Frep_rel=5.872217e-03 Z_rel=3.616832e-03
+seconds: read=1.017871 P=1.182361 attraction=0.039442 tree=0.012785 centers=0.001528 walk=1.895896 exact=0.000000 gradient=0.002826
+saved results/coPapersDBLP-openmp-bh.csv and results/timings.csv
+openmp: threads=2 repetition=1
+graph=coPapersDBLP backend=openmp mode=barnes-hut threads=2 n=540486 nnz=30491458 theta=0.5
+tree_depth=8 grid=256 mean_visits=541.82 max_visits=633
+errors: beta_max_abs=0.000000e+00 beta_rel=0.000000e+00 Fattr_rel=2.428634e-15 Frep_rel=5.872217e-03 Z_rel=3.616832e-03
+seconds: read=0.924472 P=0.942721 attraction=0.036273 tree=0.009304 centers=0.000884 walk=0.923350 exact=0.000000 gradient=0.001461
+saved results/coPapersDBLP-openmp-bh.csv and results/timings.csv
+openmp: threads=2 repetition=2
+graph=coPapersDBLP backend=openmp mode=barnes-hut threads=2 n=540486 nnz=30491458 theta=0.5
+tree_depth=8 grid=256 mean_visits=541.82 max_visits=633
+errors: beta_max_abs=0.000000e+00 beta_rel=0.000000e+00 Fattr_rel=2.428634e-15 Frep_rel=5.872217e-03 Z_rel=3.616832e-03
+seconds: read=0.956196 P=0.922526 attraction=0.043756 tree=0.008678 centers=0.000950 walk=0.927361 exact=0.000000 gradient=0.001929
+saved results/coPapersDBLP-openmp-bh.csv and results/timings.csv
+openmp: threads=2 repetition=3
+graph=coPapersDBLP backend=openmp mode=barnes-hut threads=2 n=540486 nnz=30491458 theta=0.5
+tree_depth=8 grid=256 mean_visits=541.82 max_visits=633
+errors: beta_max_abs=0.000000e+00 beta_rel=0.000000e+00 Fattr_rel=2.428634e-15 Frep_rel=5.872217e-03 Z_rel=3.616832e-03
+seconds: read=0.955959 P=0.917427 attraction=0.028700 tree=0.009477 centers=0.000931 walk=0.920951 exact=0.000000 gradient=0.001969
+saved results/coPapersDBLP-openmp-bh.csv and results/timings.csv
+openmp: threads=4 repetition=1
+graph=coPapersDBLP backend=openmp mode=barnes-hut threads=4 n=540486 nnz=30491458 theta=0.5
+tree_depth=8 grid=256 mean_visits=541.82 max_visits=633
+errors: beta_max_abs=0.000000e+00 beta_rel=0.000000e+00 Fattr_rel=2.428634e-15 Frep_rel=5.872217e-03 Z_rel=3.616832e-03
+seconds: read=0.989228 P=0.589897 attraction=0.032698 tree=0.006262 centers=0.000546 walk=0.485209 exact=0.000000 gradient=0.000998
+saved results/coPapersDBLP-openmp-bh.csv and results/timings.csv
+openmp: threads=4 repetition=2
+graph=coPapersDBLP backend=openmp mode=barnes-hut threads=4 n=540486 nnz=30491458 theta=0.5
+tree_depth=8 grid=256 mean_visits=541.82 max_visits=633
+errors: beta_max_abs=0.000000e+00 beta_rel=0.000000e+00 Fattr_rel=2.428634e-15 Frep_rel=5.872217e-03 Z_rel=3.616832e-03
+seconds: read=0.915584 P=0.604918 attraction=0.020724 tree=0.006536 centers=0.000573 walk=0.497220 exact=0.000000 gradient=0.000942
+saved results/coPapersDBLP-openmp-bh.csv and results/timings.csv
+openmp: threads=4 repetition=3
+graph=coPapersDBLP backend=openmp mode=barnes-hut threads=4 n=540486 nnz=30491458 theta=0.5
+tree_depth=8 grid=256 mean_visits=541.82 max_visits=633
+errors: beta_max_abs=0.000000e+00 beta_rel=0.000000e+00 Fattr_rel=2.428634e-15 Frep_rel=5.872217e-03 Z_rel=3.616832e-03
+seconds: read=0.931590 P=0.628215 attraction=0.026314 tree=0.006388 centers=0.000726 walk=0.482456 exact=0.000000 gradient=0.001528
+saved results/coPapersDBLP-openmp-bh.csv and results/timings.csv
+openmp: threads=8 repetition=1
+graph=coPapersDBLP backend=openmp mode=barnes-hut threads=8 n=540486 nnz=30491458 theta=0.5
+tree_depth=8 grid=256 mean_visits=541.82 max_visits=633
+errors: beta_max_abs=0.000000e+00 beta_rel=0.000000e+00 Fattr_rel=2.428634e-15 Frep_rel=5.872217e-03 Z_rel=3.616832e-03
+seconds: read=1.002608 P=0.407263 attraction=0.022844 tree=0.005480 centers=0.001218 walk=0.363133 exact=0.000000 gradient=0.006988
+saved results/coPapersDBLP-openmp-bh.csv and results/timings.csv
+openmp: threads=8 repetition=2
+graph=coPapersDBLP backend=openmp mode=barnes-hut threads=8 n=540486 nnz=30491458 theta=0.5
+tree_depth=8 grid=256 mean_visits=541.82 max_visits=633
+errors: beta_max_abs=0.000000e+00 beta_rel=0.000000e+00 Fattr_rel=2.428634e-15 Frep_rel=5.872217e-03 Z_rel=3.616832e-03
+seconds: read=0.954573 P=0.392520 attraction=0.020238 tree=0.006699 centers=0.000809 walk=0.335058 exact=0.000000 gradient=0.000964
+saved results/coPapersDBLP-openmp-bh.csv and results/timings.csv
+openmp: threads=8 repetition=3
+graph=coPapersDBLP backend=openmp mode=barnes-hut threads=8 n=540486 nnz=30491458 theta=0.5
+tree_depth=8 grid=256 mean_visits=541.82 max_visits=633
+errors: beta_max_abs=0.000000e+00 beta_rel=0.000000e+00 Fattr_rel=2.428634e-15 Frep_rel=5.872217e-03 Z_rel=3.616832e-03
+seconds: read=0.940401 P=0.373101 attraction=0.025344 tree=0.005576 centers=0.000838 walk=0.326455 exact=0.000000 gradient=0.001020
+saved results/coPapersDBLP-openmp-bh.csv and results/timings.csv
+opencilk: threads=1 repetition=1
+graph=coPapersDBLP backend=opencilk mode=barnes-hut threads=1 n=540486 nnz=30491458 theta=0.5
+tree_depth=8 grid=256 mean_visits=541.82 max_visits=633
+errors: beta_max_abs=0.000000e+00 beta_rel=0.000000e+00 Fattr_rel=2.428634e-15 Frep_rel=5.872217e-03 Z_rel=3.616832e-03
+seconds: read=0.887802 P=1.213445 attraction=0.049673 tree=0.012805 centers=0.001649 walk=1.998354 exact=0.000000 gradient=0.002768
+saved results/coPapersDBLP-opencilk-bh.csv and results/timings.csv
+opencilk: threads=1 repetition=2
+graph=coPapersDBLP backend=opencilk mode=barnes-hut threads=1 n=540486 nnz=30491458 theta=0.5
+tree_depth=8 grid=256 mean_visits=541.82 max_visits=633
+errors: beta_max_abs=0.000000e+00 beta_rel=0.000000e+00 Fattr_rel=2.428634e-15 Frep_rel=5.872217e-03 Z_rel=3.616832e-03
+seconds: read=0.985126 P=1.197702 attraction=0.041275 tree=0.012814 centers=0.001607 walk=2.030288 exact=0.000000 gradient=0.002905
+saved results/coPapersDBLP-opencilk-bh.csv and results/timings.csv
+opencilk: threads=1 repetition=3
+graph=coPapersDBLP backend=opencilk mode=barnes-hut threads=1 n=540486 nnz=30491458 theta=0.5
+tree_depth=8 grid=256 mean_visits=541.82 max_visits=633
+errors: beta_max_abs=0.000000e+00 beta_rel=0.000000e+00 Fattr_rel=2.428634e-15 Frep_rel=5.872217e-03 Z_rel=3.616832e-03
+seconds: read=0.911622 P=1.239880 attraction=0.041887 tree=0.011883 centers=0.001896 walk=1.989866 exact=0.000000 gradient=0.003946
+saved results/coPapersDBLP-opencilk-bh.csv and results/timings.csv
+opencilk: threads=2 repetition=1
+graph=coPapersDBLP backend=opencilk mode=barnes-hut threads=2 n=540486 nnz=30491458 theta=0.5
+tree_depth=8 grid=256 mean_visits=541.82 max_visits=633
+errors: beta_max_abs=0.000000e+00 beta_rel=0.000000e+00 Fattr_rel=2.428634e-15 Frep_rel=5.872217e-03 Z_rel=3.616832e-03
+seconds: read=0.989778 P=0.640335 attraction=0.025836 tree=0.007460 centers=0.000891 walk=0.972130 exact=0.000000 gradient=0.001435
+saved results/coPapersDBLP-opencilk-bh.csv and results/timings.csv
+opencilk: threads=2 repetition=2
+graph=coPapersDBLP backend=opencilk mode=barnes-hut threads=2 n=540486 nnz=30491458 theta=0.5
+tree_depth=8 grid=256 mean_visits=541.82 max_visits=633
+errors: beta_max_abs=0.000000e+00 beta_rel=0.000000e+00 Fattr_rel=2.428634e-15 Frep_rel=5.872217e-03 Z_rel=3.616832e-03
+seconds: read=0.919542 P=0.667932 attraction=0.022201 tree=0.007452 centers=0.001047 walk=0.978375 exact=0.000000 gradient=0.001405
+saved results/coPapersDBLP-opencilk-bh.csv and results/timings.csv
+opencilk: threads=2 repetition=3
+graph=coPapersDBLP backend=opencilk mode=barnes-hut threads=2 n=540486 nnz=30491458 theta=0.5
+tree_depth=8 grid=256 mean_visits=541.82 max_visits=633
+errors: beta_max_abs=0.000000e+00 beta_rel=0.000000e+00 Fattr_rel=2.428634e-15 Frep_rel=5.872217e-03 Z_rel=3.616832e-03
+seconds: read=0.910244 P=0.643811 attraction=0.022818 tree=0.007874 centers=0.001069 walk=0.991102 exact=0.000000 gradient=0.001397
+saved results/coPapersDBLP-opencilk-bh.csv and results/timings.csv
+opencilk: threads=4 repetition=1
+graph=coPapersDBLP backend=opencilk mode=barnes-hut threads=4 n=540486 nnz=30491458 theta=0.5
+tree_depth=8 grid=256 mean_visits=541.82 max_visits=633
+errors: beta_max_abs=0.000000e+00 beta_rel=0.000000e+00 Fattr_rel=2.428634e-15 Frep_rel=5.872217e-03 Z_rel=3.616832e-03
+seconds: read=1.007036 P=0.387729 attraction=0.014047 tree=0.005017 centers=0.000524 walk=0.543974 exact=0.000000 gradient=0.000943
+saved results/coPapersDBLP-opencilk-bh.csv and results/timings.csv
+opencilk: threads=4 repetition=2
+graph=coPapersDBLP backend=opencilk mode=barnes-hut threads=4 n=540486 nnz=30491458 theta=0.5
+tree_depth=8 grid=256 mean_visits=541.82 max_visits=633
+errors: beta_max_abs=0.000000e+00 beta_rel=0.000000e+00 Fattr_rel=2.428634e-15 Frep_rel=5.872217e-03 Z_rel=3.616832e-03
+seconds: read=0.968834 P=0.340738 attraction=0.014280 tree=0.005394 centers=0.000533 walk=0.534405 exact=0.000000 gradient=0.001001
+saved results/coPapersDBLP-opencilk-bh.csv and results/timings.csv
+opencilk: threads=4 repetition=3
+graph=coPapersDBLP backend=opencilk mode=barnes-hut threads=4 n=540486 nnz=30491458 theta=0.5
+tree_depth=8 grid=256 mean_visits=541.82 max_visits=633
+errors: beta_max_abs=0.000000e+00 beta_rel=0.000000e+00 Fattr_rel=2.428634e-15 Frep_rel=5.872217e-03 Z_rel=3.616832e-03
+seconds: read=0.910611 P=0.352865 attraction=0.014947 tree=0.005105 centers=0.000710 walk=0.526028 exact=0.000000 gradient=0.001154
+saved results/coPapersDBLP-opencilk-bh.csv and results/timings.csv
+opencilk: threads=8 repetition=1
+graph=coPapersDBLP backend=opencilk mode=barnes-hut threads=8 n=540486 nnz=30491458 theta=0.5
+tree_depth=8 grid=256 mean_visits=541.82 max_visits=633
+errors: beta_max_abs=0.000000e+00 beta_rel=0.000000e+00 Fattr_rel=2.428634e-15 Frep_rel=5.872217e-03 Z_rel=3.616832e-03
+seconds: read=0.965226 P=0.241209 attraction=0.015042 tree=0.003888 centers=0.000715 walk=0.356116 exact=0.000000 gradient=0.000872
+saved results/coPapersDBLP-opencilk-bh.csv and results/timings.csv
+opencilk: threads=8 repetition=2
+graph=coPapersDBLP backend=opencilk mode=barnes-hut threads=8 n=540486 nnz=30491458 theta=0.5
+tree_depth=8 grid=256 mean_visits=541.82 max_visits=633
+errors: beta_max_abs=0.000000e+00 beta_rel=0.000000e+00 Fattr_rel=2.428634e-15 Frep_rel=5.872217e-03 Z_rel=3.616832e-03
+seconds: read=0.979683 P=0.232042 attraction=0.012830 tree=0.003743 centers=0.000399 walk=0.346341 exact=0.000000 gradient=0.000560
+saved results/coPapersDBLP-opencilk-bh.csv and results/timings.csv
+opencilk: threads=8 repetition=3
+graph=coPapersDBLP backend=opencilk mode=barnes-hut threads=8 n=540486 nnz=30491458 theta=0.5
+tree_depth=8 grid=256 mean_visits=541.82 max_visits=633
+errors: beta_max_abs=0.000000e+00 beta_rel=0.000000e+00 Fattr_rel=2.428634e-15 Frep_rel=5.872217e-03 Z_rel=3.616832e-03
+seconds: read=0.929853 P=0.228314 attraction=0.015261 tree=0.004508 centers=0.000596 walk=0.322619 exact=0.000000 gradient=0.000711
+saved results/coPapersDBLP-opencilk-bh.csv and results/timings.csv
